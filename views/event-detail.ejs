@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Event Ticket Booking</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo">🎫 EventHub</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="/#events" class="nav-link">Events</a></li>
+        <li class="nav-item"><a href="/#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="event-detail-section">
+      <div class="container event-detail-container">
+        <!-- Event Info -->
+        <div class="event-info">
+          <a href="/" class="back-link">&larr; Back to Events</a>
+          <h1 class="event-title"><%= event.name %></h1>
+          <div class="event-meta">
+            <p><strong>📅 Date:</strong> <%= event.date %> at <%= event.time %></p>
+            <p><strong>📍 Location:</strong> <%= event.location %></p>
+            <p><strong>💰 Price per Ticket:</strong> $<%= event.price %></p>
+            <p><strong>🎟️ Available Seats:</strong> <%= event.availableSeats %> / <%= event.totalSeats %></p>
+            <p><strong>Category:</strong> <span class="category-badge"><%= event.category %></span></p>
+          </div>
+          <div class="event-description">
+            <h3>About This Event</h3>
+            <p><%= event.description %></p>
+          </div>
+        </div>
+
+        <!-- Seat Selection -->
+        <div class="seat-selection">
+          <h2>Select Your Seats</h2>
+          <div class="screen">Screen</div>
+          
+          <div class="seats-grid">
+            <% seats.forEach((row, rowIndex) => { %>
+              <div class="seats-row">
+                <span class="row-label">Row <%= String.fromCharCode(65 + rowIndex) %></span>
+                <% row.forEach(seat => { %>
+                  <div class="seat-item">
+                    <input 
+                      type="checkbox" 
+                      class="seat-checkbox" 
+                      id="seat-<%= seat.number %>"
+                      value="<%= seat.number %>"
+                      data-price="<%= event.price %>"
+                      <%= !seat.available ? 'disabled' : '' %>
+                    />
+                    <label 
+                      for="seat-<%= seat.number %>" 
+                      class="seat-label <%= !seat.available ? 'unavailable' : '' %>"
+                    >
+                      <%= seat.number %>
+                    </label>
+                  </div>
+                <% }); %>
+              </div>
+            <% }); %>
+          </div>
+
+          <div class="seat-legend">
+            <div class="legend-item">
+              <div class="seat-available"></div>
+              <span>Available</span>
+            </div>
+            <div class="legend-item">
+              <div class="seat-selected"></div>
+              <span>Selected</span>
+            </div>
+            <div class="legend-item">
+              <div class="seat-unavailable"></div>
+              <span>Unavailable</span>
+            </div>
+          </div>
+
+          <!-- Booking Summary -->
+          <div class="booking-summary glassmorphic">
+            <h3>Booking Summary</h3>
+            <p>Selected Seats: <span id="selected-seats-count">0</span></p>
+            <p>Price per Ticket: $<%= event.price %></p>
+            <div class="total-cost">
+              <strong>Total Cost: $<span id="total-cost">0</span></strong>
+            </div>
+            
+            <form action="/bookings/new" method="GET" id="booking-form">
+              <input type="hidden" name="eventId" value="<%= event.id %>">
+              <input type="hidden" name="seats" id="selected-seats-input" value="">
+              <button type="submit" class="btn-primary" id="proceed-btn" disabled>
+                Proceed to Checkout
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 EventHub. All rights reserved. | Powered by Express & EJS</p>
+      <p>Making event booking simple and elegant</p>
+    </div>
+  </footer>
+
+  <script>
+    const seatCheckboxes = document.querySelectorAll('.seat-checkbox');
+    const totalCostElement = document.getElementById('total-cost');
+    const selectedSeatsCountElement = document.getElementById('selected-seats-count');
+    const selectedSeatsInput = document.getElementById('selected-seats-input');
+    const proceedBtn = document.getElementById('proceed-btn');
+    const ticketPrice = <%= event.price %>;
+
+    function updateBookingSummary() {
+      const selectedSeats = Array.from(seatCheckboxes)
+        .filter(checkbox => checkbox.checked)
+        .map(checkbox => parseInt(checkbox.value));
+      
+      const selectedCount = selectedSeats.length;
+      const totalCost = selectedCount * ticketPrice;
+
+      selectedSeatsCountElement.textContent = selectedCount;
+      totalCostElement.textContent = totalCost;
+      selectedSeatsInput.value = selectedSeats.join(',');
+      proceedBtn.disabled = selectedCount === 0;
+    }
+
+    seatCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', updateBookingSummary);
+    });
+  </script>
+</body>
+</html>

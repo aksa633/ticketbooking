@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "name": "Tech Conference 2026",
+    "date": "2026-03-15",
+    "time": "09:00 AM",
+    "location": "Convention Center, New York",
+    "description": "Join industry leaders and innovators for an exciting day of keynote speeches, workshops, and networking. Discover the latest trends in technology and artificial intelligence.",
+    "price": 149,
+    "image": "/images/tech-conference.jpg",
+    "totalSeats": 100,
+    "availableSeats": 45,
+    "category": "Technology"
+  },
+  {
+    "id": 2,
+    "name": "Music Festival 2026",
+    "date": "2026-04-20",
+    "time": "06:00 PM",
+    "location": "Central Park, New York",
+    "description": "Experience an unforgettable night with top artists and bands performing live. Multiple stages, food vendors, and entertainment throughout the evening.",
+    "price": 89,
+    "image": "/images/music-festival.jpg",
+    "totalSeats": 500,
+    "availableSeats": 120,
+    "category": "Music"
+  },
+  {
+    "id": 3,
+    "name": "Art Exhibition",
+    "date": "2026-02-25",
+    "time": "10:00 AM",
+    "location": "Modern Art Gallery, Los Angeles",
+    "description": "Explore contemporary art from emerging and established artists. Interactive installations and guided tours available throughout the day.",
+    "price": 25,
+    "image": "/images/art-exhibition.jpg",
+    "totalSeats": 200,
+    "availableSeats": 75,
+    "category": "Art"
+  },
+  {
+    "id": 4,
+    "name": "Business Summit",
+    "date": "2026-05-10",
+    "time": "08:00 AM",
+    "location": "Hilton Hotel, San Francisco",
+    "description": "Network with business leaders, entrepreneurs, and investors. Learn strategies for scaling your business and navigating the modern marketplace.",
+    "price": 199,
+    "image": "/images/business-summit.jpg",
+    "totalSeats": 300,
+    "availableSeats": 85,
+    "category": "Business"
+  },
+  {
+    "id": 5,
+    "name": "Comedy Night",
+    "date": "2026-03-30",
+    "time": "07:30 PM",
+    "location": "Comedy Club, Chicago",
+    "description": "Laugh out loud with performances from top comedians. An evening of pure entertainment with a casual, fun atmosphere.",
+    "price": 50,
+    "image": "/images/comedy-night.jpg",
+    "totalSeats": 150,
+    "availableSeats": 30,
+    "category": "Entertainment"
+  },
+  {
+    "id": 6,
+    "name": "Sports Tournament",
+    "date": "2026-04-05",
+    "time": "02:00 PM",
+    "location": "Sports Arena, Boston",
+    "description": "Watch exciting sports matches featuring professional athletes. Cheer for your favorite teams and enjoy thrilling competition.",
+    "price": 75,
+    "image": "/images/sports-tournament.jpg",
+    "totalSeats": 800,
+    "availableSeats": 250,
+    "category": "Sports"
+  }
+]

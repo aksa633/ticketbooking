@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Event Ticket Booking</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo">🎫 EventHub</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="/#events" class="nav-link">Events</a></li>
+        <li class="nav-item"><a href="/#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="confirmation-section">
+      <div class="container confirmation-container">
+        <div class="confirmation-content glassmorphic">
+          <div class="success-icon">✓</div>
+          
+          <h1>Booking Confirmed!</h1>
+          <p class="confirmation-subtitle">Your ticket has been successfully booked</p>
+
+          <div class="confirmation-details">
+            <h2>Booking Details</h2>
+            
+            <div class="detail-card">
+              <h3>Personal Information</h3>
+              <p><strong>Name:</strong> <%= booking.name %></p>
+              <p><strong>Email:</strong> <%= booking.email %></p>
+              <p><strong>Booking ID:</strong> <code>#<%= booking.id %></code></p>
+            </div>
+
+            <div class="detail-card">
+              <h3>Event Information</h3>
+              <p><strong>Event:</strong> <%= booking.eventName %></p>
+              <p><strong>Date & Time:</strong> <%= event.date %> at <%= event.time %></p>
+              <p><strong>Location:</strong> <%= event.location %></p>
+              <p><strong>Category:</strong> <span class="category-badge"><%= event.category %></span></p>
+            </div>
+
+            <div class="detail-card">
+              <h3>Ticket Information</h3>
+              <p><strong>Number of Tickets:</strong> <%= booking.numberOfTickets %></p>
+              <p><strong>Price per Ticket:</strong> $<%= event.price %></p>
+              <p><strong>Total Cost:</strong> $<%= booking.totalCost %></p>
+              <p><strong>Status:</strong> <span class="status-badge"><%= booking.status %></span></p>
+            </div>
+
+            <div class="detail-card">
+              <h3>Booking Date</h3>
+              <p><%= booking.bookingDate %></p>
+            </div>
+          </div>
+
+          <div class="confirmation-message">
+            <p>A confirmation email has been sent to <strong><%= booking.email %></strong></p>
+            <p>Please check your email for your e-tickets and further details.</p>
+          </div>
+
+          <div class="action-buttons">
+            <a href="/" class="btn-primary">Back to Home</a>
+            <a href="#" class="btn-secondary" onclick="window.print()">Print Confirmation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 EventHub. All rights reserved. | Powered by Express & EJS</p>
+      <p>Making event booking simple and elegant</p>
+    </div>
+  </footer>
+</body>
+</html>

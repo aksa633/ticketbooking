@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Event Ticket Booking</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo">🎫 EventHub</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="/#events" class="nav-link">Events</a></li>
+        <li class="nav-item"><a href="/#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="booking-section">
+      <div class="container booking-container">
+        <a href="/events/<%= event.id %>" class="back-link">&larr; Back to Event</a>
+        
+        <div class="booking-grid">
+          <!-- Booking Form -->
+          <div class="booking-form-container">
+            <h1>Complete Your Booking</h1>
+            <p class="booking-subtitle">Enter your details to book your tickets</p>
+            
+            <form action="/bookings/create" method="POST" class="booking-form">
+              <input type="hidden" name="eventId" value="<%= event.id %>">
+              <input type="hidden" name="selectedSeats" value="<%= selectedSeats.join(',') %>">
+              
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  name="name" 
+                  required 
+                  placeholder="John Doe"
+                  class="form-control"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  required 
+                  placeholder="john@example.com"
+                  class="form-control"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="numberOfTickets">Number of Tickets *</label>
+                <input 
+                  type="number" 
+                  id="numberOfTickets" 
+                  name="numberOfTickets" 
+                  required 
+                  min="1" 
+                  value="<%= numberOfTickets %>"
+                  class="form-control"
+                >
+              </div>
+
+              <button type="submit" class="btn-primary btn-large">Confirm Booking</button>
+            </form>
+          </div>
+
+          <!-- Booking Summary Card -->
+          <div class="booking-card glassmorphic">
+            <h2><%= event.name %></h2>
+            
+            <div class="booking-details">
+              <div class="detail-row">
+                <span>Event:</span>
+                <strong><%= event.name %></strong>
+              </div>
+              <div class="detail-row">
+                <span>Date & Time:</span>
+                <strong><%= event.date %> at <%= event.time %></strong>
+              </div>
+              <div class="detail-row">
+                <span>Location:</span>
+                <strong><%= event.location %></strong>
+              </div>
+              <div class="detail-row">
+                <span>Number of Tickets:</span>
+                <strong><%= numberOfTickets %></strong>
+              </div>
+              <div class="detail-row">
+                <span>Price per Ticket:</span>
+                <strong>$<%= event.price %></strong>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="cost-summary">
+              <div class="cost-row">
+                <span>Subtotal:</span>
+                <span>$<%= (numberOfTickets * event.price) %></span>
+              </div>
+              <div class="cost-row">
+                <span>Service Fee:</span>
+                <span>$<%= Math.round((numberOfTickets * event.price) * 0.05) %></span>
+              </div>
+              <div class="cost-row total">
+                <strong>Total Amount:</strong>
+                <strong>$<%= (numberOfTickets * event.price) + Math.round((numberOfTickets * event.price) * 0.05) %></strong>
+              </div>
+            </div>
+
+            <p class="booking-note">✓ Your booking is secure and confirmed upon submission</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 EventHub. All rights reserved. | Powered by Express & EJS</p>
+      <p>Making event booking simple and elegant</p>
+    </div>
+  </footer>
+</body>
+</html>
